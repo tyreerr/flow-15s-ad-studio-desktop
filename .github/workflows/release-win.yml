@@ -1,0 +1,49 @@
+name: Build Windows Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & Test
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Build Windows x64 Portable Zip & NSIS Setup EXE
+        run: |
+          npm run build
+          npx electron-builder --win nsis zip --x64
+
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.1' }}
+          name: Flow 15s Ad Studio (Windows x64)
+          body: |
+            ### Flow 15s Ad Studio — Windows x64 桌面工作台
+            - **绿色免安装版**：下载 `Flow 15s Ad Studio-Windows-x64-Portable-1.0.0.zip`，解压后直接双击 `Flow 15s Ad Studio.exe` 即可运行（无需安装 Node.js）。
+            - **标准安装版**：下载 `Flow 15s Ad Studio-Setup-1.0.0-x64.exe` 一键安装并创建桌面快捷方式。
+          files: |
+            release/*.zip
+            release/*.exe

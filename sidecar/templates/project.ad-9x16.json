@@ -1,0 +1,39 @@
+{
+  "output": "delivery/01_preview_burned.mp4",
+  "frame": {
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "fit": "crop"
+  },
+  "clips": [
+    {"src": "input/shot_01.mp4", "in": "0.5", "out": "3.5"},
+    {"src": "input/shot_02.mp4", "in": "0.3", "out": "3.3"},
+    {"src": "input/shot_03.mp4", "in": "0.5", "out": "4.0"}
+  ],
+  "captions": {
+    "srt": "delivery/04_subtitles/aligned_captions.srt",
+    "font": "Noto Sans Thai",
+    "size": 28,
+    "position": "bottom"
+  },
+  "audio": {
+    "voice": "medium",
+    "music": "delivery/03_stems/bgm_stem.wav",
+    "music_volume": -16,
+    "duck": true,
+    "music_fade_out": 2
+  },
+  "loudness": {
+    "lufs": -14,
+    "tp": -1.0
+  },
+  "export": {
+    "preset": "tiktok",
+    "normalize": true
+  },
+  "check": {
+    "platform": "tiktok"
+  }
+}

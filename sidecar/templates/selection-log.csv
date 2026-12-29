@@ -1,0 +1,4 @@
+shot_id,source_file,source_in,source_out,speed,target_start,target_end,status,note
+1,input/shot_01.mp4,00:00.500,00:03.500,1.0,00:00.000,00:03.000,keep,开场亮相取中间稳定段
+2,input/shot_02.mp4,00:00.300,00:03.300,1.0,00:03.000,00:06.000,keep,微观材质特写
+3,input/shot_03.mp4,00:00.500,00:04.000,1.0,00:06.000,00:09.500,needs_reshoot,手部接触商品处有轻微穿模需记录补镜

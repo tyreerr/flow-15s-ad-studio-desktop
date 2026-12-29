@@ -1,0 +1,7 @@
+{
+  "glob": "hook_*.mp4",
+  "output_dir": "delivery/matrix_hook_test",
+  "suffix": "_tiktok_1080x1920",
+  "project": "project.matrix-base.json",
+  "clip_key": 0
+}

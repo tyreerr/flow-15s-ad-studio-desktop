@@ -1,0 +1,39 @@
+{
+  "matrix_name": "tiktok_shop_anti_dup_v1",
+  "output_dir": "delivery/matrix",
+  "min_mid_swap_ratio": 0.30,
+  "variants": [
+    {
+      "id": "v01_hookA_upbeat",
+      "hook_clip": {"src": "input/hooks/hook_01.mp4", "in": "0.2", "out": "3.2"},
+      "mid_replacements": {},
+      "mid_order": [1, 2, 3],
+      "cut_jitter_s": 0.0,
+      "captions": {"srt": "delivery/04_subtitles/v01.srt", "animate": "pop", "margin": 101},
+      "audio": {"music": "delivery/03_stems/bgm_upbeat.wav", "music_volume": -16, "duck": true}
+    },
+    {
+      "id": "v02_hookB_midSwap_warm",
+      "hook_clip": {"src": "input/hooks/hook_02.mp4", "in": "0.1", "out": "3.1"},
+      "mid_replacements": {
+        "2": {"src": "input/mid/mid_b_02_closeup.mp4", "in": "0.5", "out": "4.0"}
+      },
+      "mid_order": [1, 3, 2],
+      "cut_jitter_s": 0.25,
+      "captions": {"srt": "delivery/04_subtitles/v02.srt", "animate": "fade", "margin": 104},
+      "audio": {"music": "delivery/03_stems/bgm_warm_acoustic.wav", "music_volume": -18, "duck": true}
+    },
+    {
+      "id": "v03_hookC_midSwap_asmr",
+      "hook_clip": {"src": "input/hooks/hook_03.mp4", "in": "0.3", "out": "3.3"},
+      "mid_replacements": {
+        "1": {"src": "input/mid/mid_c_01_demo.mp4", "in": "0.2", "out": "3.5"},
+        "3": {"src": "input/mid/mid_c_03_proof.mp4", "in": "0.4", "out": "3.8"}
+      },
+      "mid_order": [3, 1, 2],
+      "cut_jitter_s": 0.35,
+      "captions": {"srt": "delivery/04_subtitles/v03.srt", "animate": "slide", "margin": 101},
+      "audio": {"music": null, "voice": "medium"}
+    }
+  ]
+}

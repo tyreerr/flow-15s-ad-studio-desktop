@@ -1,0 +1,43 @@
+{
+  "output": "delivery/matrix/variant_base.mp4",
+  "frame": {
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "fit": "crop"
+  },
+  "clips": [
+    {"src": "input/hooks/hook_01.mp4", "in": "0.2", "out": "3.2"},
+    {"src": "input/mid/mid_a_01.mp4", "in": "0.3", "out": "3.8"},
+    {"src": "input/mid/mid_a_02.mp4", "in": "0.2", "out": "3.7"},
+    {"src": "input/mid/mid_a_03.mp4", "in": "0.4", "out": "3.9"},
+    {"src": "input/cta/cta_01.mp4", "in": "0.0", "out": "3.5"}
+  ],
+  "captions": {
+    "srt": "delivery/04_subtitles/aligned_captions.srt",
+    "position": "bottom",
+    "margin": 101,
+    "animate": "pop",
+    "karaoke": true
+  },
+  "audio": {
+    "voice": "medium",
+    "music": "delivery/03_stems/bgm_upbeat.wav",
+    "music_volume": -16,
+    "duck": true,
+    "music_fade_out": 2
+  },
+  "loudness": {
+    "lufs": -14,
+    "tp": -1.0
+  },
+  "export": {
+    "preset": "tiktok",
+    "normalize": true
+  },
+  "check": {
+    "platform": "tiktok",
+    "content": true
+  }
+}
