@@ -33,7 +33,7 @@ jobs:
       - name: Build Windows x64 Portable Zip & NSIS Setup EXE
         run: |
           npm run build
-          npx electron-builder --win nsis zip --x64
+          npx electron-builder --win nsis zip --x64 --publish never
 
       - name: Publish to GitHub Release
         uses: softprops/action-gh-release@v2
